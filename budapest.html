@@ -149,7 +149,7 @@ section{scroll-margin-top:72px}
 <li><h3><label for="huf">פורינט לשקל</label></h3><span><input id="huf" type="number" min="0" step="100" value="5000" inputmode="numeric"> <b id="ils" aria-live="polite"></b> <span class="soft">שער 1.12.2026</span></span></li></ul></section>
 
 <section id="talk" class="talk"><h2>תגובות</h2><p>טיפים, שאלות ומה היה הכי שווה. כל מי שיש לה גישה לדף רואה את התגובות.</p>
-<form id="tf"><label for="tt" class="soft">התגובה שלך</label><textarea id="tt" maxlength="800" required placeholder="למשל: בגרבו יש תור קצר יותר אחרי 18:00"></textarea>
+<form id="tf"><label for="tn" class="soft" id="tnl" hidden>השם שלך</label><input id="tn" maxlength="40" autocomplete="name" hidden style="width:100%;max-width:20rem"><input name="website" id="thp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px"><label for="tt" class="soft">התגובה שלך</label><textarea id="tt" maxlength="800" required placeholder="למשל: בגרבו יש תור קצר יותר אחרי 18:00"></textarea>
 <div class="row"><button class="chip send" id="ts" type="submit">פרסום</button><span class="soft" id="tst" aria-live="polite"></span></div></form>
 <ul class="tlist" id="tl" aria-live="polite"></ul></section>
 
@@ -253,20 +253,25 @@ var nl=document.querySelectorAll('nav a');if('IntersectionObserver' in window){v
  function items(id){var d=docs.filter(function(x){return x.id===id})[0],v=d&&d.data();return v&&Array.isArray(v.items)?v.items.slice():[]}
  function save(id,arr){q=q.then(function(){return db.doc('comments/'+id).set({items:arr})});return q}
  function fail(e){var c=e&&e.code;if(c==='invalid_argument')lock('אפשר לקרוא תגובות, אבל אין לך הרשאה לכתוב. צריך גישת Contributor לדף.');else if(c==='quota_exceeded')msg('אין מקום לתגובות נוספות. כדאי למחוק ישנות.');else msg('השמירה לא הצליחה. כדאי לנסות שוב בעוד רגע.');q=Promise.resolve()}
- function render(){var all=[];docs.forEach(function(d){var v=d.data();(v&&Array.isArray(v.items)?v.items:[]).forEach(function(it){if(it&&typeof it.text==='string')all.push({a:d.id,id:it.id,t:it.text,at:it.at})})});
+ function render(){var all=[];docs.forEach(function(d){var v=d.data();(v&&Array.isArray(v.items)?v.items:[]).forEach(function(it){if(it&&typeof it.text==='string')all.push({a:d.id,id:it.id,t:it.text,at:it.at,n:it.name})})});
   all.sort(function(x,y){return String(y.at).localeCompare(String(x.at))});
   if(!all.length){empty('עוד אין תגובות. אפשר להיות הראשונה.');return}
   var ids=all.map(function(x){return x.a}).filter(function(v,i,a){return a.indexOf(v)===i});
   (U?U.profiles(ids):Promise.resolve({})).then(function(ps){return ps},function(){return{}}).then(function(ps){list.innerHTML='';all.forEach(function(x){
    var li=document.createElement('li'),w=document.createElement('div'),b=document.createElement('b'),tm=document.createElement('time'),p=document.createElement('p');w.className='who';
-   b.textContent=(ps&&ps[x.a]&&ps[x.a].name)||'מישהי';var dt=new Date(x.at);tm.textContent=isNaN(dt)?'':dt.toLocaleString('he-IL',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'});
+   b.textContent=x.n||(ps&&ps[x.a]&&ps[x.a].name)||'מישהי';var dt=new Date(x.at);tm.textContent=isNaN(dt)?'':dt.toLocaleString('he-IL',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'});
    p.textContent=x.t;w.appendChild(b);w.appendChild(tm);li.appendChild(w);li.appendChild(p);
-   if(x.a===me||admin){var del=document.createElement('button');del.type='button';del.className='tdel';del.textContent='מחיקה';del.onclick=function(){if(del.dataset.sure!=='1'){del.dataset.sure='1';del.textContent='לחיצה נוספת תמחק';return}del.disabled=true;save(x.a,items(x.a).filter(function(i){return i.id!==x.id})).catch(fail)};li.appendChild(del)}
+   if(!web&&(x.a===me||admin)){var del=document.createElement('button');del.type='button';del.className='tdel';del.textContent='מחיקה';del.onclick=function(){if(del.dataset.sure!=='1'){del.dataset.sure='1';del.textContent='לחיצה נוספת תמחק';return}del.disabled=true;save(x.a,items(x.a).filter(function(i){return i.id!==x.id})).catch(fail)};li.appendChild(del)}
    list.appendChild(li)})})}
- form.addEventListener('submit',function(e){e.preventDefault();var t=ta.value.trim();if(!t||!db)return;if(!me){lock('צריך להתחבר לחשבון Claude כדי להגיב.');return}
+ var web=false,tn=$('tn');
+ function webLoad(){fetch('/api/comments',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(a){docs=[{id:'web',data:function(){return{items:a.map(function(x,i){return{id:'w'+i,text:x.text,at:x.at,name:x.name}})}}}];render()},function(){empty('לא הצלחתי לטעון את התגובות כרגע.')})}
+ form.addEventListener('submit',function(e){e.preventDefault();var t=ta.value.trim();
+  if(web){var n=tn.value.trim();if(!t||!n){msg('צריך למלא שם ותגובה.');return}btn.disabled=true;msg('שומרת…');try{localStorage.setItem('tname',n)}catch(x){}
+   fetch('/api/comments',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name:n,text:t,website:$('thp').value})}).then(function(r){if(!r.ok)throw 0;ta.value='';msg('פורסם');btn.disabled=false;burst(btn);webLoad()},function(){btn.disabled=false;msg('השמירה לא הצליחה. כדאי לנסות שוב בעוד רגע.')});return}
+  if(!t||!db)return;if(!me){lock('צריך להתחבר לחשבון Claude כדי להגיב.');return}
   btn.disabled=true;msg('שומרת…');var arr=items(me).concat([{id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),text:t.slice(0,800),at:new Date().toISOString()}]).slice(-200);
   save(me,arr).then(function(){ta.value='';msg('פורסם');btn.disabled=false;burst(btn)},function(er){btn.disabled=false;fail(er)})});
- if(!window.claude||!claude.use){empty('התגובות זמינות כשפותחים את הדף בקישור של Claude.');lock('');return}
+ if(!window.claude||!claude.use){web=true;tn.hidden=false;$('tnl').hidden=false;try{tn.value=localStorage.getItem('tname')||''}catch(x){}empty('טוענת תגובות…');webLoad();return}
  empty('טוענת תגובות…');
  Promise.all([claude.use('db'),claude.use('user')]).then(function(r){db=r[0];U=r[1];
   if(!db){empty('כדי לראות ולכתוב תגובות צריך להתחבר לחשבון Claude.');lock('');return}

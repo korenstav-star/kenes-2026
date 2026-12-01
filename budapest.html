@@ -69,6 +69,12 @@ section{scroll-margin-top:72px}
 .pack label{display:flex;gap:.7rem;align-items:center;min-height:48px;border-top:1px solid var(--pink);cursor:pointer}.pack input{width:22px;height:22px;flex:none;accent-color:var(--rose)}
 .pack input:checked+span{text-decoration:line-through;color:var(--soft)}
 .prog{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-top:.8rem}.bar{flex:1 1 200px;height:10px;border-radius:99px;background:var(--sky);overflow:hidden}.bar i{display:block;height:100%;width:0;background:radial-gradient(circle,#fff 0 1px,transparent 1.6px) 0 0/8px 6px,linear-gradient(90deg,#d9a99f,var(--gold));transition:width .3s}
+.talk form{display:grid;gap:.6rem;margin-top:1rem;max-width:640px}
+.talk textarea{font:inherit;width:100%;min-height:6.5rem;resize:vertical;padding:.7rem .9rem;border:1.5px solid var(--wine);border-radius:14px;background:var(--panel);color:var(--wine)}
+.talk .row{display:flex;gap:.8rem;align-items:center;flex-wrap:wrap}.send{background:var(--wine)!important;color:#fff!important}.send:disabled{opacity:.5;cursor:default}
+.tlist{list-style:none;padding:0;margin:1.4rem 0 0;max-width:640px}.tlist li{border-top:1px solid var(--pink);padding-block:.9rem;display:grid;gap:.2rem}
+.tlist .who{display:flex;gap:.6rem;align-items:baseline;flex-wrap:wrap}.tlist .who time{color:var(--soft);font-size:.88rem}.tlist p{white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+.tdel{border:0;background:none;color:var(--rose);font:inherit;font-size:.88rem;text-decoration:underline;cursor:pointer;padding:.2rem 0;min-height:32px;justify-self:start}
 @media(max-width:680px){.hero{grid-template-columns:1fr;padding-top:1.2rem}.hero .arch{order:-1;max-width:300px}.list li{grid-template-columns:1fr}.wx .big{font-size:1.7rem}.wx small{font-size:.78rem}}
 </style>
 
@@ -77,7 +83,7 @@ section{scroll-margin-top:72px}
  <div><h1>בודפשט</h1><p>חמישה ימים של קפה יפה, שקיעות ורודות ואורות חג. שלישי 8.12 עד שבת 12.12.2026, ויוצאים מ־Wonder, ברחוב Király 36.</p><p class="now" id="now" aria-live="polite"></p></div>
  <div class="arch" id="hero"></div>
 </div>
-<nav aria-label="תוכן הדף"><div class="in"><a href="#days">המסלול</a><a href="#flights">טיסות</a><a href="#cafes">בתי קפה</a><a href="#shots">נקודות צילום</a><a href="#second">קניות והודי</a><a href="#night">רופטופים</a><a href="#markets">שווקים</a><a href="#weather">מזג אוויר</a><a href="#pack">ציוד</a><a href="#more">עוד</a></div></nav>
+<nav aria-label="תוכן הדף"><div class="in"><a href="#days">המסלול</a><a href="#flights">טיסות</a><a href="#cafes">בתי קפה</a><a href="#shots">נקודות צילום</a><a href="#second">קניות והודי</a><a href="#night">רופטופים</a><a href="#markets">שווקים</a><a href="#weather">מזג אוויר</a><a href="#pack">ציוד</a><a href="#more">עוד</a><a href="#talk">תגובות</a></div></nav>
 
 <main class="in">
 <section id="days"><h2>חמישה ימים</h2><p>הצעה למסלול, מחליקים הצידה בין הימים. שלישי ושבת מותאמים לטיסות. בזמן הטיול היום הנוכחי מסומן, והתחנה הבאה מודגשת.</p><div class="railnav"><button class="chip" id="rp" aria-label="היום הקודם">→</button><button class="chip" id="rn" aria-label="היום הבא">←</button></div><div class="rail" id="rail" tabindex="0" aria-label="מסלול יומי"></div>
@@ -141,6 +147,11 @@ section{scroll-margin-top:72px}
 <li><h3>אורות בתנועה</h3><span>חשמליות מוארות כל יום מ־16:00 בכרטיס רגיל, <a href="https://apps.bkk.hu/feny">מפה חיה</a>. ספינת האור: ה׳–ש׳ 14:15, 15:15, 16:15 מכיכר קושוט, 3,000 Ft.</span></li>
 <li><h3>תחבורה</h3><span>24 שעות 2,750 Ft, 72 שעות 5,750 Ft. אוטובוס 100E משדה התעופה 2,500 Ft בכרטיס נפרד.</span></li>
 <li><h3><label for="huf">פורינט לשקל</label></h3><span><input id="huf" type="number" min="0" step="100" value="5000" inputmode="numeric"> <b id="ils" aria-live="polite"></b> <span class="soft">שער 1.12.2026</span></span></li></ul></section>
+
+<section id="talk" class="talk"><h2>תגובות</h2><p>טיפים, שאלות ומה היה הכי שווה. כל מי שיש לה גישה לדף רואה את התגובות.</p>
+<form id="tf"><label for="tt" class="soft">התגובה שלך</label><textarea id="tt" maxlength="800" required placeholder="למשל: בגרבו יש תור קצר יותר אחרי 18:00"></textarea>
+<div class="row"><button class="chip send" id="ts" type="submit">פרסום</button><span class="soft" id="tst" aria-live="polite"></span></div></form>
+<ul class="tlist" id="tl" aria-live="polite"></ul></section>
 
 <footer>נבדק ב־1.12.2026. האיורים נוצרו לדף הזה. מקורות נוספים: <a href="https://hungaryunlocked.com/budapest-photo-spots/">נקודות צילום</a>, <a href="https://hungaryunlocked.com/budapest-winter-rooftop-bars-heated-terraces/">רופטופים</a>, <a href="https://www.csokbudapest.hu/en/post/top-10-brunch-spots-budapest-2026">בראנץ׳</a>, <a href="https://welovebudapest.com/en/toplist/budapest-s-most-instagrammable-cafes/">קפה אסתטי</a>, <a href="https://welovebudapest.com/en/toplist/3-1-vintage-style-cafes-in-budapest-that-feel-like-stepping-back-in-time/">קפה וינטג׳</a>, <a href="https://hungaryunlocked.com/budapests-christmas-markets/">שווקים</a>, <a href="https://hungaryunlocked.com/budapest-christmas-lights-guide/">אורות</a>, <a href="https://allevents.in/budapest/concerts">הופעות</a>, <a href="https://open-meteo.com/">תחזית</a>, <a href="https://dailynewshungary.com/budapest-public-transport-tickets-passes-fine/">תחבורה</a>.</footer>
 </main>
@@ -236,6 +247,32 @@ function tick(){var n=now(),diff=Math.round((Date.UTC(n.y,n.m-1,n.d)-Date.UTC(20
  if(!scrolled){scrolled=true;rail.scrollBy({left:card.getBoundingClientRect().right-rail.getBoundingClientRect().right})}}
 tick();setInterval(tick,60000);
 var nl=document.querySelectorAll('nav a');if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;nl.forEach(function(a){var on=a.getAttribute('href')==='#'+e.target.id;a.setAttribute('aria-current',on);if(on){var w=a.parentNode,ar=a.getBoundingClientRect(),wr=w.getBoundingClientRect();if(ar.left<wr.left||ar.right>wr.right)w.scrollLeft+=ar.left<wr.left?ar.left-wr.left-16:ar.right-wr.right+16}})})},{rootMargin:'-35% 0px -60% 0px'});document.querySelectorAll('main section').forEach(function(s){io.observe(s)})}
+(function(){var st=$('tst'),form=$('tf'),btn=$('ts'),ta=$('tt'),list=$('tl'),db=null,U=null,me=null,admin=false,docs=[],q=Promise.resolve();
+ function msg(t){st.textContent=t}function lock(t){btn.disabled=true;ta.disabled=true;msg(t)}
+ function empty(t){list.innerHTML='';var li=document.createElement('li');li.className='soft';li.textContent=t;list.appendChild(li)}
+ function items(id){var d=docs.filter(function(x){return x.id===id})[0],v=d&&d.data();return v&&Array.isArray(v.items)?v.items.slice():[]}
+ function save(id,arr){q=q.then(function(){return db.doc('comments/'+id).set({items:arr})});return q}
+ function fail(e){var c=e&&e.code;if(c==='invalid_argument')lock('אפשר לקרוא תגובות, אבל אין לך הרשאה לכתוב. צריך גישת Contributor לדף.');else if(c==='quota_exceeded')msg('אין מקום לתגובות נוספות. כדאי למחוק ישנות.');else msg('השמירה לא הצליחה. כדאי לנסות שוב בעוד רגע.');q=Promise.resolve()}
+ function render(){var all=[];docs.forEach(function(d){var v=d.data();(v&&Array.isArray(v.items)?v.items:[]).forEach(function(it){if(it&&typeof it.text==='string')all.push({a:d.id,id:it.id,t:it.text,at:it.at})})});
+  all.sort(function(x,y){return String(y.at).localeCompare(String(x.at))});
+  if(!all.length){empty('עוד אין תגובות. אפשר להיות הראשונה.');return}
+  var ids=all.map(function(x){return x.a}).filter(function(v,i,a){return a.indexOf(v)===i});
+  (U?U.profiles(ids):Promise.resolve({})).then(function(ps){return ps},function(){return{}}).then(function(ps){list.innerHTML='';all.forEach(function(x){
+   var li=document.createElement('li'),w=document.createElement('div'),b=document.createElement('b'),tm=document.createElement('time'),p=document.createElement('p');w.className='who';
+   b.textContent=(ps&&ps[x.a]&&ps[x.a].name)||'מישהי';var dt=new Date(x.at);tm.textContent=isNaN(dt)?'':dt.toLocaleString('he-IL',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'});
+   p.textContent=x.t;w.appendChild(b);w.appendChild(tm);li.appendChild(w);li.appendChild(p);
+   if(x.a===me||admin){var del=document.createElement('button');del.type='button';del.className='tdel';del.textContent='מחיקה';del.onclick=function(){if(del.dataset.sure!=='1'){del.dataset.sure='1';del.textContent='לחיצה נוספת תמחק';return}del.disabled=true;save(x.a,items(x.a).filter(function(i){return i.id!==x.id})).catch(fail)};li.appendChild(del)}
+   list.appendChild(li)})})}
+ form.addEventListener('submit',function(e){e.preventDefault();var t=ta.value.trim();if(!t||!db)return;if(!me){lock('צריך להתחבר לחשבון Claude כדי להגיב.');return}
+  btn.disabled=true;msg('שומרת…');var arr=items(me).concat([{id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),text:t.slice(0,800),at:new Date().toISOString()}]).slice(-200);
+  save(me,arr).then(function(){ta.value='';msg('פורסם');btn.disabled=false;burst(btn)},function(er){btn.disabled=false;fail(er)})});
+ if(!window.claude||!claude.use){empty('התגובות זמינות כשפותחים את הדף בקישור של Claude.');lock('');return}
+ empty('טוענת תגובות…');
+ Promise.all([claude.use('db'),claude.use('user')]).then(function(r){db=r[0];U=r[1];
+  if(!db){empty('כדי לראות ולכתוב תגובות צריך להתחבר לחשבון Claude.');lock('');return}
+  if(U){U.id().then(function(i){me=i;render()});U.canEdit().then(function(a){admin=!!a;render()});U.can('data.write').then(function(w){if(w===false)lock('אפשר לקרוא תגובות. כדי להגיב צריך גישת Contributor לדף.')})}
+  var tmr=setTimeout(function(){if(!docs.length)empty('התגובות עוד לא נטענו. אולי אין חיבור לרשת.')},10000);
+  db.collection('comments').onSnapshot(function(s){docs=s.docs;if(!s.metadata.fromCache)clearTimeout(tmr);render()},function(){clearTimeout(tmr);empty('לא הצלחתי לטעון את התגובות כרגע.')})})})();
 function c(){$('ils').textContent='₪'+(Math.max(0,+$('huf').value||0)/102.324895).toFixed(1)}$('huf').oninput=c;c();
 })();
 </script>

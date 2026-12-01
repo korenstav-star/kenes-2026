@@ -1,0 +1,5 @@
+# Netlify builds the site from budapest.html: adds the document header
+# (doctype, charset, Hebrew RTL) and serves it as the home page.
+[build]
+  publish = "dist"
+  command = "mkdir -p dist && { printf '<!doctype html>\\n<html lang=\"he\" dir=\"rtl\"><head><meta charset=\"utf-8\">\\n'; cat budapest.html; } > dist/index.html"

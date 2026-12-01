@@ -6,3 +6,4 @@
   https://claude.ai/artifact/6vXvyNyn6YnZaNqETjXr25 (לפרסם את `budapest.html` עם `url` הזה, בלי לשנות את ה־capabilities אלא אם צריך).
 - לחסוך בטוקנים: תשובות קצרות, בלי בדיקות מיותרות.
 - העיצוב: ניוד ופודרה עם נצנצים. התגובות בדף נשמרות במאגר המשותף של הקישור (`comments/<user id>` עם מערך `items`).
+- האתר מתפרסם גם ב־Netlify, שבונה אוטומטית מכל push ל־`main` (הגדרות ב־`netlify.toml`). התגובות עובדות רק בקישור של Claude, לא ב־Netlify.

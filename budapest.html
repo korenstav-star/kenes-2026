@@ -1,0 +1,188 @@
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>בודפשט 8–12 בדצמבר 2026</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bellefair&family=Heebo:wght@400;500;700&display=swap">
+<style>
+/* Layout: photo-album of the city. Snowy hero, five days as story cards, cafés and shots in Bastion arches, black cats peeking over edges. Single deliberate look: Christmas evergreen, berry, gold, snow. */
+:root{--bg:#f3f8f3;--panel:#fff;--pink:#d6c08a;--rose:#a8172b;--wine:#0f3b2c;--soft:#48604f;--butter:#f5d283;--sky:#dbeade;--red:#9c1528;--green:#14503a;
+ --display:"Bellefair","David Libre",serif;--body:"Heebo","Segoe UI",Arial,sans-serif;color-scheme:light}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--wine);font:400 1.02rem/1.6 var(--body)}
+.in{max-width:1080px;margin-inline:auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+h1,h2,.big{font-family:var(--display);font-weight:400;margin:0;line-height:1.02;text-wrap:balance}
+h1{font-size:clamp(4rem,15vw,9rem)}h2{font-size:clamp(2.6rem,7vw,4rem);margin-bottom:.4rem}
+h3{font-size:1.15rem;font-weight:700;line-height:1.3;margin:0}p{margin:.3rem 0;max-width:62ch}
+.soft{color:var(--soft)}a{color:var(--rose);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:2rem 4rem;align-items:center;padding-block:2.5rem 3rem}
+.hero>*{min-width:0}.hero p{font-size:1.2rem}
+.arch{display:block;width:100%;border-radius:999px 999px 14px 14px;overflow:hidden}
+.hero .arch{max-width:430px;justify-self:center}
+svg{display:block;width:100%;height:auto}
+nav .in{display:flex;gap:.5rem;flex-wrap:wrap}
+nav a{background:var(--wine);color:#fff;text-decoration:none;border-radius:99px;padding:.45rem 1.1rem;font-weight:500}
+section{padding-block:3.2rem 0}
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-block:1rem 1.4rem}
+.story{flex:0 0 min(82vw,320px);scroll-snap-align:start;border-radius:26px;padding:1.5rem;background:var(--c)}
+.story .big{font-size:4.6rem}.story header{display:flex;justify-content:space-between;align-items:end;margin-bottom:1rem}
+.story ol{list-style:none;margin:0;padding:0;display:grid;gap:.8rem}
+.story li b{display:block;color:var(--rose);font-size:.95rem;font-variant-numeric:tabular-nums}.story[data-d] b{color:var(--wine)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:2rem 1.6rem;margin-top:1.4rem}
+.grid>*{min-width:0}.grid .arch{margin-bottom:.9rem}
+.cafe{border-top:2px solid var(--pink);padding-top:1rem;position:relative;padding-inline-end:52px}
+.heart{position:absolute;inset-inline-end:0;top:.6rem;width:44px;height:44px;border:0;background:none;font-size:1.7rem;line-height:1;color:var(--rose);cursor:pointer}
+.chips{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem}
+.chip{font:500 1rem var(--body);min-height:44px;border:1.5px solid var(--wine);background:none;color:var(--wine);border-radius:99px;padding:.3rem 1.1rem;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--wine);color:#fff}
+.wx{display:grid;grid-template-columns:repeat(5,1fr);gap:.6rem;margin-block:1.2rem;text-align:center}
+.wx div{background:var(--sky);border-radius:99px 99px 14px 14px;padding:1.6rem .2rem 1rem;min-width:0}
+.wx .big{font-size:2.3rem}.wx small{display:block}
+.know{background:var(--wine);color:#fff;border-radius:26px;padding:1.8rem;margin-top:3rem}.know ul{margin:.6rem 0 0;padding-inline-start:1.2rem;display:grid;gap:.4rem}
+ul.list{list-style:none;padding:0;margin:1rem 0 0}.list li{border-top:1px solid var(--pink);padding-block:.8rem;display:grid;grid-template-columns:minmax(9rem,1fr) 3fr;gap:.2rem 1.5rem}.list li>*{min-width:0}
+input{font:inherit;width:8rem;padding:.4rem .7rem;border:1.5px solid var(--wine);border-radius:10px;background:var(--panel);color:var(--wine)}
+footer{padding-block:3rem;font-size:.92rem;color:var(--soft)}
+.rail{padding-top:62px}.story{position:relative;color:#fff}.story[data-d] b{color:var(--butter)}.story a{color:var(--butter)}
+.song{margin-top:1.3rem;padding-top:1rem;border-top:1px dashed var(--butter)}.song strong{display:block;font:400 1.75rem/1.1 var(--display);color:var(--butter)}
+.cat{position:absolute;width:86px;bottom:100%;inset-inline-end:28px;margin-bottom:-3px;pointer-events:none}
+.cat.l{inset-inline:28px auto}.know,.peek{position:relative}
+.eyes{transform-origin:50px 36px;animation:blink 5s infinite}@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+@media(prefers-reduced-motion:reduce){.eyes{animation:none}}
+.lights{height:34px;background:radial-gradient(circle at 20px 20px,#c21f35 7px,transparent 8px) 0 0/120px 34px,radial-gradient(circle at 60px 20px,#e5ae35 7px,transparent 8px) 0 0/120px 34px,radial-gradient(circle at 100px 20px,#23875f 7px,transparent 8px) 0 0/120px 34px,linear-gradient(var(--wine),var(--wine)) 0 9px/100% 2px no-repeat}
+blockquote{font:400 clamp(2rem,6vw,3.2rem)/1.15 var(--display);margin:0;color:var(--rose)}
+@media(max-width:680px){.hero{grid-template-columns:1fr;padding-top:1.2rem}.hero .arch{order:-1;max-width:300px}.list li{grid-template-columns:1fr}.wx .big{font-size:1.7rem}.wx small{font-size:.78rem}}
+</style>
+
+<div class="lights" aria-hidden="true"></div>
+<div class="in hero">
+ <div><h1>בודפשט</h1><p>חמישה ימים של קפה יפה, שקיעות ורודות ואורות חג. שלישי 8.12 עד שבת 12.12.2026, ויוצאים מ־Wonder, ברחוב Király 36.</p></div>
+ <div class="arch" id="hero"></div>
+</div>
+<nav aria-label="תוכן הדף"><div class="in"><a href="#days">המסלול</a><a href="#flights">טיסות</a><a href="#cafes">בתי קפה</a><a href="#shots">נקודות צילום</a><a href="#second">קניות והודי</a><a href="#night">רופטופים</a><a href="#markets">שווקים</a><a href="#weather">מזג אוויר</a><a href="#more">עוד</a></div></nav>
+
+<main class="in">
+<section id="days"><h2>חמישה ימים</h2><p>הצעה למסלול, מחליקים הצידה בין הימים. שלישי ושבת מותאמים לטיסות.</p><div class="rail" id="rail" tabindex="0" aria-label="מסלול יומי"></div>
+<blockquote lang="en" dir="ltr">“Never be ashamed of trying.”</blockquote><p class="soft">טיילור סוויפט, <a href="https://singjupost.com/taylor-swifts-speech-at-nyus-2022-commencement-full-transcript/">נאום הסיום ב־NYU, 2022</a>. מתאים גם לתור של 6:50 בבוקר.</p>
+<div class="know" style="margin-top:5.5rem"><span data-cat></span><h2>לסגור עכשיו</h2><ul><li>מפצח האגוזים באופרה, חמישי 19:00. ב־1.12 נותרו פחות מ־100 כרטיסים. <a style="color:var(--butter)" href="https://www.opera.hu/en/programme/2026-2027/the-nutcracker/hungarian-state-opera-2026-12-10-1900/">לכרטיסים</a></li><li>ארוחת ערב ב־Mazel Tov בשלישי, ב־Indigo ברביעי ב־20:30, וב־360 Bar בשישי.</li><li>סצ׳ני ורודש נסגרים ב־16:00 בשלישי. גלרט סגור לשיפוץ.</li></ul></div></section>
+
+<section id="flights"><h2>טיסות והגעה ל־Wonder</h2><ul class="list">
+<li><h3>הלוך, שלישי 8.12</h3><span><bdi>W6 2326</bdi>. המראה מתל אביב 10:10 (שעון ישראל), נחיתה בבודפשט 12:45 (שעון בודפשט).</span></li>
+<li><h3>חזור, שבת 12.12</h3><span><bdi>W6 2327</bdi>. המראה מבודפשט 14:20 (שעון בודפשט), נחיתה בתל אביב 18:35 (שעון ישראל). <a href="https://www.planemapper.com/flights/W62327">מצב הטיסה</a></span></li>
+<li><h3>1. אוטובוס <bdi>100E</bdi></h3><span>יוצאים מאולם הנוסעים ועוקבים אחרי השילוט לאוטובוסים. נוסעים עד התחנה האחרונה, Deák Ferenc tér, כ־40 דקות. 2,500 Ft לאדם, בכרטיס מיוחד. פועל מסביב לשעון.</span></li>
+<li><h3>2. הליכה למלון</h3><span>מ־Deák tér נכנסים לרחוב Király וממשיכים ישר עד מספר 36, בערך 10 דקות עם מזוודות. <a href="https://www.google.com/maps/dir/?api=1&amp;origin=Deak+Ferenc+ter+Budapest&amp;destination=Kiraly+utca+36+Budapest&amp;travelmode=walking">פתיחת המסלול במפה</a></span></li>
+<li><h3>חלופה זולה</h3><span>אוטובוס <bdi>200E</bdi> עד Kőbánya-Kispest, ומשם מטרו M3 ל־Deák tér. כרטיסים רגילים וכרטיס 72 שעות תקפים.</span></li>
+<li><h3>בחזרה</h3><span>בשבת יוצאים מהמלון ב־10:30, הולכים ל־Deák tér ונוסעים ב־100E. ביקורת הגבולות החדשה (EES) עלולה להאריך את התור.</span></li></ul></section>
+
+<section id="cafes"><h2>בתי קפה</h2><p>לחיצה על הלב שומרת מקום אצלך בדפדפן. השעות לתאריכים שלכן.</p>
+<div class="chips"><button class="chip" data-f="all" aria-pressed="true">הכול</button><button class="chip" data-f="grand" aria-pressed="false">מפוארים</button><button class="chip" data-f="brunch" aria-pressed="false">בראנץ׳</button><button class="chip" data-f="cozy" aria-pressed="false">וינטג׳ וקפה</button><button class="chip" data-f="saved" aria-pressed="false">השמורים שלי</button></div>
+<div class="grid" id="cg" aria-live="polite"></div></section>
+
+<section id="shots"><h2>נקודות צילום</h2><p>הזריחה ב־7:18–7:22 והשקיעה ב־15:52. השעה הכחולה היא בערך 15:55–16:25, אז כדאי כבר לעמוד במקום.</p><div class="grid" id="sg"></div></section>
+
+<section id="second"><h2>קניות והודי ברביעי</h2><ul class="list">
+<li><h3><a href="https://www.arenamall.hu/en/">פריימרק, Arena Mall</a></h3><span>Kerepesi út 9. רביעי 10–21 לפי שעות הקניון. מטרו M2 או M4 עד Keleti.</span></li>
+<li><h3><a href="https://indigo-restaurant.hu/">Indigo</a></h3><span>הבחירה שלי. Jókai utca 13, אותו רובע כמו המלון. כל יום 12–23. הזמנה באתר או בטלפון <bdi>+36 20 527 7725</bdi>.</span></li>
+<li><h3><a href="https://tajmahal.hu/">Taj Mahal</a></h3><span>חלופה. Szondi utca 40, מטבח צפון־הודי, עם מנות צמחוניות. רביעי 12–23. <bdi>+36 1 301 0447</bdi>.</span></li>
+<li><h3><a href="https://haveli.hu/hu/asztalfoglalas">Haveli</a></h3><span>הכי חגיגית, בהשראת ארמון הודי. Szinyei Merse utca 1. כל יום 11:30–23. <bdi>+36 1 426 4897</bdi>.</span></li></ul></section>
+
+<section id="night"><h2>רופטופים וערב</h2><ul class="list">
+<li><h3>LEO Rooftop</h3><span>Clark Ádám tér 1, מול גשר השלשלאות. כל יום 12–24, עם אזור מקורה. קוקטיילים 6,950–7,550 Ft.</span></li>
+<li><h3>St. Andrea</h3><span>Deák Ferenc utca 5. כל יום 15–24, בר פנימי ומרפסות. קוקטיילים 5,400 Ft.</span></li>
+<li><h3>The Duchess</h3><span>Váci utca 36, בארמון מטילד. ג׳–ה׳ 18–24, ו׳–ש׳ 18–01. 15% שירות.</span></li>
+<li><h3>360 Bar</h3><span>Andrássy út 39. ג׳–ד׳ 14–24, ה׳–ש׳ 14–02. איגלואים מחוממים, בהזמנה לשעתיים דרך <a href="https://igloogarden.hu/">Igloo Garden</a>. 2–5 אורחות עשויות לחלוק כיפה. לפי מדריך, דמי כניסה 1,000 Ft בה׳–ש׳.</span></li>
+<li><h3>ISSEI</h3><span>Szent István tér 13-14, מול הבזיליקה. ג׳–ו׳ 17–24, ש׳ 14–24.</span></li>
+<li><h3><a href="https://mazeltov.hu/en/">Mazel Tov</a></h3><span>Akácfa 47, חצר ירוקה עם אורות. ג׳–ה׳ 12–23, ו׳–ש׳ 12–24. המטבח נסגר קודם.</span></li></ul></section>
+
+<section id="markets"><h2>שווקי חג המולד</h2><ul class="list peek" style="margin-top:4rem"><span data-cat aria-hidden="true"></span>
+<li><h3><a href="https://adventbazilika.hu/en/">הבזיליקה</a></h3><span>ג׳–ה׳ 11–22, ו׳–ש׳ 11–23. הקרנה על הכנסייה כל חצי שעה מ־17:30.</span></li>
+<li><h3><a href="https://vorosmartyclassicxmas.hu/en/home/">כיכר ורשמרטי</a></h3><span>ג׳–ה׳ 11–21, ו׳–ש׳ 11–22. מוזיקה חיה בערב.</span></li>
+<li><h3><a href="https://www.weekendmarket.hu/en/homepage/">גוז׳דו</a></h3><span>ו׳–ש׳ 10–19. ג׳–ה׳ ככל הנראה 12–19, המקורות חלוקים. עיצוב ומתנות, קרוב למלון.</span></li>
+<li><h3><a href="https://www.adventobudan.hu/">אובודה</a></h3><span>ג׳–ה׳ 14–21, ו׳ 14–22, ש׳ 10–22. קרוסלה, ומשטח קרח ללא דמי כניסה.</span></li>
+<li><h3><a href="https://budapest.hu/karacsony2026">פארק העירייה</a></h3><span>פתוח כל יום, השעות לא פורסמו. משטח קרח של 1,200 מ״ר.</span></li>
+<li><h3>מצודת בודה</h3><span>כיכר השילוש, 27.11–3.1. השעות לא פורסמו.</span></li>
+<li><h3>עוד בשכונות</h3><span>הג׳וויק: ג׳–ו׳ 14–20, ש׳ 10–20, ומופע אור ואש בחמישי 17:30. אויבודה: ג׳–ה׳ 12–21, ו׳–ש׳ 10–21. פרנצווארוש: ו׳ 15–20, ש׳ 10–20.</span></li>
+<li><h3>מחירים בשוק</h3><span>יין חם 1,500 Ft (15 ₪), שוקו חם 2,700 (26 ₪), לנגוש עם גבינה 3,200 (31 ₪), עוגת ארובה ממולאת 4,800 (47 ₪).</span></li></ul></section>
+
+<section id="weather"><h2>מזג אוויר</h2><p>קור של מעילים יפים. יבש ברוב הימים, וטפטוף אפשרי בשבת. תחזית מ־1.12, לבדוק שוב ב־<a href="https://www.met.hu/en/idojaras/">met.hu</a>.</p><div class="peek" style="margin-top:5rem"><span data-cat="l"></span><div class="wx" id="wx"></div></div>
+<p><b>מה ללבוש:</b> שכבה תרמית מתחת למעיל ארוך, כובע צמר, כפפות שעובדות עם מסך מגע ומגפיים עם סוליה טובה. צבעי קרם, בורדו ותכלת בולטים על הרקע של העיר. בגד ים למרחצאות, ומטען נייד כי סוללות נגמרות מהר בקור.</p></section>
+
+<section id="more"><h2>עוד בעיר</h2><ul class="list">
+<li><h3><a href="https://www.szechenyibath.hu/">מרחצאות סצ׳ני</a></h3><span>ג׳ 7–16, ד׳–ה׳ 7–20, ו׳ 7–22, ש׳ 8–20. 13,200 Ft, ו׳–ש׳ 14,800. בעונת שיא 15,800.</span></li>
+<li><h3><a href="https://www.rudasfurdo.hu/en">מרחצאות רודש</a></h3><span>ג׳ 6–16 (החמאם לנשים בלבד), ד׳–ש׳ 6–20 (בד׳ החמאם לגברים בלבד). 12,000 Ft, ו׳–ש׳ 15,000.</span></li>
+<li><h3><a href="https://luminapark.hu/en/">Lumina Park</a></h3><span>אליס בארץ הפלאות באי מרגיט. 5,000 Ft, ו׳–ש׳ 5,300. השעות באתרים סותרות, בדרך כלל 16:30–21.</span></li>
+<li><h3><a href="https://www.hungarybudapestguide.com/events/garden-of-lights/">Garden of Lights</a></h3><span>היפה והחיה בגן הבוטני. ג׳–ה׳ 16–20, ו׳–ש׳ 16–21. 5,000 Ft.</span></li>
+<li><h3><a href="https://mujegpalya.hu/en">החלקה בפארק העירוני</a></h3><span>ג׳, ה׳, ו׳ 9–13 ו־17–21. ד׳ 9–13. ש׳ 10–14 ו־16–21. 3,500 Ft, בשיא 4,500, ועוד 3,500 למחליקיים. השעות לפי סוף נובמבר.</span></li>
+<li><h3><a href="https://www.mfab.hu/visit/">תערוכת גוגן</a></h3><span>ג׳–ו׳ 10–18, ש׳ 9–18. 6,800 Ft, בסופ״ש 7,800.</span></li>
+<li><h3><a href="https://www.parlament.hu/web/visitors/ticket-prices">הפרלמנט מבפנים</a></h3><span>14,000 Ft, או 7,000 עם דרכון אירופי. שעות וזמינות באתר.</span></li>
+<li><h3>הופעות</h3><span>שוק הבזיליקה ב־16:45: ד׳ האחים באלוג, ה׳ Oti Acoustic, ו׳ Some Ppl. בה׳–ו׳ אותם אמנים גם בוורשמרטי ב־18:30. ו׳: Palya Bea בבית המוזיקה. לבדוק שעה וכרטיסים. הופעות שבת הן אחרי שאתן ממריאות.</span></li>
+<li><h3>חנוכה</h3><span>הדלקה בכיכר ניוגטי ב־18:00 עד חמישי, עם מוזיקה וסופגניות. <a href="https://zsido.com/hanuka-emih-programok/">תוכנית</a>. בית הכנסת דוהאן: ג׳–ה׳ 10–16, ו׳ 10–14, שבת סגור. <a href="https://hungaryunlocked.com/he/hanukkah-budapest-guide/">מדריך בעברית, כולל כשר</a>.</span></li>
+<li><h3>אורות בתנועה</h3><span>חשמליות מוארות כל יום מ־16:00 בכרטיס רגיל, <a href="https://apps.bkk.hu/feny">מפה חיה</a>. ספינת האור: ה׳–ש׳ 14:15, 15:15, 16:15 מכיכר קושוט, 3,000 Ft.</span></li>
+<li><h3>תחבורה</h3><span>24 שעות 2,750 Ft, 72 שעות 5,750 Ft. אוטובוס 100E משדה התעופה 2,500 Ft בכרטיס נפרד.</span></li>
+<li><h3><label for="huf">פורינט לשקל</label></h3><span><input id="huf" type="number" min="0" step="100" value="5000" inputmode="numeric"> <b id="ils" aria-live="polite"></b> <span class="soft">שער 1.12.2026</span></span></li></ul></section>
+
+<footer>נבדק ב־1.12.2026. האיורים נוצרו לדף הזה. מקורות נוספים: <a href="https://hungaryunlocked.com/budapest-photo-spots/">נקודות צילום</a>, <a href="https://hungaryunlocked.com/budapest-winter-rooftop-bars-heated-terraces/">רופטופים</a>, <a href="https://www.csokbudapest.hu/en/post/top-10-brunch-spots-budapest-2026">בראנץ׳</a>, <a href="https://welovebudapest.com/en/toplist/budapest-s-most-instagrammable-cafes/">קפה אסתטי</a>, <a href="https://welovebudapest.com/en/toplist/3-1-vintage-style-cafes-in-budapest-that-feel-like-stepping-back-in-time/">קפה וינטג׳</a>, <a href="https://hungaryunlocked.com/budapests-christmas-markets/">שווקים</a>, <a href="https://hungaryunlocked.com/budapest-christmas-lights-guide/">אורות</a>, <a href="https://allevents.in/budapest/concerts">הופעות</a>, <a href="https://open-meteo.com/">תחזית</a>, <a href="https://dailynewshungary.com/budapest-public-transport-tickets-passes-fine/">תחבורה</a>.</footer>
+</main>
+<script>
+(function(){
+var r=document.documentElement;r.lang='he';r.dir='rtl';
+function $(i){return document.getElementById(i)}
+var id=0;
+function sky(a,b,body,w){var g='g'+(id++);return '<svg viewBox="0 0 400 '+(w||420)+'" aria-hidden="true"><defs><linearGradient id="'+g+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+a+'"/><stop offset="1" stop-color="'+b+'"/></linearGradient></defs><rect width="400" height="'+(w||420)+'" fill="url(#'+g+')"/>'+body+'</svg>'}
+function R(x,y,w,h,f,o){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+f+'"'+(o?' opacity="'+o+'"':'')+'/>'}
+function P(d,f){return '<path d="'+d+'" fill="'+f+'"/>'}
+function L(d,c,w){return '<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+w+'"/>'}
+function snow(){var s='';for(var i=0;i<34;i++)s+='<circle cx="'+(i*97%400)+'" cy="'+(i*61%330)+'" r="'+(1.4+i%3)+'" fill="#fff" opacity=".75"/>';return s}
+function parl(y,c,lit){var s=R(30,y-60,340,60,c)+P('M30 '+(y-60)+'L45 '+(y-84)+'H355L370 '+(y-60)+'Z','#7c2f48');
+ for(var i=0;i<23;i++){s+=P('M'+(40+i*14)+' '+(y-12)+'v-24q4-9 8 0v24Z',lit);}
+ [30,78,126,262,310,358].forEach(function(x,i){s+=R(x,y-100,12,100,c)+P('M'+(x-2)+' '+(y-100)+'L'+(x+6)+' '+(y-142)+'L'+(x+14)+' '+(y-100)+'Z','#7c2f48')});
+ return s+R(164,y-110,72,110,c)+P('M166 '+(y-110)+'C166 '+(y-168)+' 186 '+(y-186)+' 200 '+(y-190)+'C214 '+(y-186)+' 234 '+(y-168)+' 234 '+(y-110)+'Z','#9b3b55')+R(198,y-224,4,36,'#9b3b55')+[174,188,202,216].map(function(x){return P('M'+x+' '+(y-40)+'v-44q5-10 10 0v44Z',lit)}).join('')}
+function water(y,h){var s=R(0,y,400,h,'#1d4f58');for(var i=0;i<26;i++)s+=R(30+i*53%340,y+8+i*37%(h-14),18+i*7%34,3,'#ffd9a0',.7);return s}
+function bridge(y,c){return R(0,y,400,9,c)+R(82,y-95,26,150,c)+R(292,y-95,26,150,c)+L('M-30 '+(y-30)+'Q40 '+(y+10)+' 95 '+(y-84)+'Q200 '+(y+70)+' 305 '+(y-84)+'Q360 '+(y+10)+' 430 '+(y-30),c,5)}
+function tower(x,y,w,h){return R(x,y,w,h,'#f6e7d6')+P('M'+(x-6)+' '+y+'L'+(x+w/2)+' '+(y-w*1.5)+'L'+(x+w+6)+' '+y+'Z','#e8d2bd')}
+$('hero').innerHTML=sky('#0d3540','#d9795a',snow()+parl(350,'#f2d3b5','#ffefb0')+water(350,190),540);
+var S=[
+['הפרלמנט מ־Batthyány tér','השעה הכחולה. עומדים על שפת הנהר בצד של בודה. ללא תשלום.',sky('#123f4a','#e9b08a',parl(300,'#f0cfb0','#ffefb0')+water(300,120)),'Batthyány tér'],
+['מבצר הדייגים','זריחה, כשהמקום כמעט ריק. הטרסות התחתונות פתוחות תמיד ללא תשלום. הצריחים: 9–19, 1,700 Ft.',sky('#d9705c','#fde7c5',tower(40,190,90,240)+tower(270,150,100,280)+R(0,300,400,130,'#f6e7d6')+[10,110,210,310].map(function(x){return P('M'+x+' 420v-50q40-76 80 0v50Z','#dc9a9a')}).join('')),'Fishermans Bastion'],
+['גשר השלשלאות','שעה כחולה ולילה, כשהאורות נדלקים.',sky('#0f3540','#c8604f',water(290,130)+bridge(270,'#f1d8c4')),'Széchenyi Chain Bridge'],
+['גשר החירות','זריחה. הברזל הירוק יוצא מושלם עם מעיל ורוד או קרם.',sky('#f8c9b8','#fdeecf',water(310,110)+R(0,285,400,14,'#3f7a66')+L('M-20 270Q50 280 100 140Q200 330 300 140Q350 280 420 270','#3f7a66',9)+R(94,130,12,200,'#3f7a66')+R(294,130,12,200,'#3f7a66')),'Liberty Bridge Budapest'],
+['כיפת הבזיליקה','תצפית על השוק מלמעלה, סביב השקיעה. 9–19. 5,000 Ft לפי נובמבר. מ־1.12 יש מחירון חדש, <a href="https://bazilikabudapest.hu/jegyarak/">לבדוק כאן</a>.',sky('#164a45','#eab77f',R(40,220,55,200,'#f1d8bd')+R(305,220,55,200,'#f1d8bd')+P('M40 220q27-62 55 0Z','#5f8f84')+P('M305 220q27-62 55 0Z','#5f8f84')+P('M130 215C130 120 170 92 200 88C230 92 270 120 270 215Z','#5f8f84')+R(194,50,12,40,'#5f8f84')+R(110,215,180,210,'#f6e2cb')+P('M100 285L200 235L300 285Z','#e2bd9c')+P('M165 420v-80q35-50 70 0v80Z','#8d4a55')),'St Stephen Basilica Budapest'],
+['טירת ויידהוניאד','בוקר, מהאגם ומשטח הקרח בפארק העירוני. ללא תשלום.',sky('#2f6f6a','#dfeee6',snow()+tower(70,180,60,180)+tower(255,140,74,220)+R(110,250,170,110,'#e9cfc0')+[130,180,230].map(function(x){return P('M'+x+' 330v-34q12-20 24 0v34Z','#a65a68')}).join('')+R(0,350,400,80,'#eef5fb')),'Vajdahunyad Castle']];
+function map(q){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q+' Budapest')}
+$('sg').innerHTML=S.map(function(s){return '<article><div class="arch">'+s[2]+'</div><h3>'+s[0]+'</h3><p>'+s[1]+'</p><a href="'+map(s[3])+'">פתיחה במפה</a></article>'}).join('');
+var C=[
+['New York Café','grand','שיש, זהב וציורי תקרה. להזמין קפוצ׳ינו עם זהב 24 קראט. בבדיקה ב־1.12 לא נמצא שולחן אונליין ב־8–12.12 לשתי סועדות, וגם ביום פנוי אחר הטופס לא הציע שעות בוקר. בבוקר נכנסים בלי הזמנה לפי סדר הגעה. התור הכי קצר ב־7–9.','ג׳–ד׳ 7–24, ה׳–ש׳ 7–01','Erzsébet körút 9-11'],
+['Gerbeaud','grand','הקלאסיקה של כיכר ורשמרטי, ממש על השוק. בלי הזמנות.','ג׳–ה׳ 9–20, ו׳–ש׳ 9–21','Vörösmarty tér 7-8'],
+['Centrál Grand Café','grand','אלגנטי, אגז בנדיקט ומוזיקה חיה 10–14 ו־18–22.','ג׳ 9–22, ד׳–ש׳ 9–24','Károlyi utca 9'],
+['Kaffa Opera','cozy','מראות זהב, קטיפה ותאורה רכה, צעד מהאופרה.','','Hajós utca 13-15'],
+['Café Zsivágó','cozy','תחרה, טפט פרחוני ופסנתר. כמו סלון של סבתא מהמאה הקודמת.','','Paulay Ede utca 55'],
+['Stika','brunch','בראנץ׳ שכונתי קרוב למלון.','ג׳–ו׳ 8:30–16, ש׳ 8–16','Dob utca 46/a'],
+['Cirkusz','brunch','בראנץ׳ ברובע היהודי, קרוב למלון.','כל יום 7:30–16','Dob utca 25'],
+['Cosy Café','brunch','ארוחת בוקר לאורך כל היום.','8–15','Szondi utca 11'],
+['Csók Bisztró','brunch','על אנדראשי, בדרך לכיכר הגיבורים ולסצ׳ני.','ג׳, ד׳, ו׳ 10–19, ה׳ 10–20, ש׳ 9–19','Andrássy út 112'],
+['Déryné','brunch','ביסטרו בצד של בודה, מתאים אחרי זריחה במבצר.','ג׳–ד׳ 8–24, ה׳–ו׳ 8–01, ש׳ 9–01','Krisztina tér 3'],
+['Két Szerecsen','brunch','בית קפה בסגנון ביסטרו פריזאי, עם גלריה.','ג׳–ו׳ 8:30–23:30, ש׳ 9–23:30','Nagymező utca 14'],
+['Ginger & Paris','brunch','עצירה ליד Centrál ושוק האוכל.','ג׳–ש׳ מ־8:00','Papnövelde utca 8'],
+['Espresso Embassy','cozy','קפה ספיישלטי, ליד הבזיליקה. בלי הזמנות.','ג׳–ו׳ 7:30–17, ש׳ 8:30–17','Arany János utca 15'],
+['Aranypinty','cozy','קירות צהובים, פרחים וכוסות רטרו משוק פשפשים.','','Puskin utca 22'],
+['Kelet','cozy','קירות שלמים של ספרים ואור טבעי.','','Bartók Béla út 29'],
+['Tompa 17','cozy','מינימליסטי, שולחנות שיש וגוני אדמה.','','Tompa utca 17/A']];
+var sv=[];try{sv=JSON.parse(localStorage.getItem('cafes')||'[]')}catch(e){}
+var f='all';
+function draw(){var l=C.filter(function(c){return f==='all'||c[1]===f||(f==='saved'&&sv.indexOf(c[0])>-1)});
+$('cg').innerHTML=l.length?l.map(function(c){var on=sv.indexOf(c[0])>-1;return '<article class="cafe"><h3 dir="ltr" style="text-align:right">'+c[0]+'</h3><button class="heart" data-n="'+c[0]+'" aria-pressed="'+on+'" aria-label="שמירת '+c[0]+'">'+(on?'♥':'♡')+'</button><p>'+c[2]+'</p><p><b>'+(c[3]||'לבדוק שעות במפה')+'</b></p><a href="'+map(c[0]+' '+c[4])+'"><bdi>'+c[4]+'</bdi></a></article>'}).join(''):'<p>עוד אין מקומות שמורים. לחיצה על לב ליד בית קפה תוסיף אותו לכאן.</p>'}
+$('cg').addEventListener('click',function(e){var b=e.target.closest('.heart');if(!b)return;var n=b.dataset.n,i=sv.indexOf(n);if(i>-1)sv.splice(i,1);else sv.push(n);try{localStorage.setItem('cafes',JSON.stringify(sv))}catch(x){}draw();var k=[].filter.call(document.querySelectorAll('.heart'),function(h){return h.dataset.n===n})[0];if(k)k.focus()});
+document.querySelectorAll('.chip').forEach(function(b){b.onclick=function(){f=b.dataset.f;document.querySelectorAll('.chip').forEach(function(x){x.setAttribute('aria-pressed',x===b)});draw()}});draw();
+var D=[
+['8','שלישי','pink',[['10:10 → 12:45','טיסה W6 2326. השעה בנחיתה לפי בודפשט'],['13:45 בערך','אחרי דרכונים ומזוודות, אוטובוס 100E'],['14:45 בערך','צ׳ק־אין ב־Wonder'],['15:45','קפה ועוגה ב־Gerbeaud'],['16:45','שוק ורשמרטי'],['17:30','הקרנת האור על הבזיליקה ויין חם'],['18:45','סיבוב בחצרות גוז׳דו'],['20:00','ארוחת ערב ב־Mazel Tov']]],
+['9','רביעי','mint',[['7:15','זריחה במבצר הדייגים'],['9:00','ארוחת בוקר ב־Déryné'],['11:00','סמטאות מצודת בודה והשוק שם'],['15:40','הפרלמנט בשעה הכחולה מ־Batthyány tér'],['16:45','M2 ישיר מ־Batthyány tér ל־Keleti, ומשם כ־5 דקות הליכה'],['17:00–19:30','פריימרק ב־Arena Mall. הקניון פתוח עד 21:00'],['19:45','להניח שקיות במלון'],['20:30','ארוחת ערב הודית ב־Indigo, להזמין שולחן']]],
+['10','חמישי','butter',[['6:50','New York Café, בלי הזמנה. להיות בדלת לפני הפתיחה ב־7:00'],['10:00','סצ׳ני, עם אדים מעל המים'],['13:30','בראנץ׳ ב־Csók Bisztró'],['14:45','טירת ויידהוניאד'],['17:00','קפה ועוגה ב־Két Szerecsen, באזור האופרה'],['19:00','מפצח האגוזים. בלי כרטיס: נר שביעי בניוגטי ב־18:00']]],
+['11','שישי','sky',[['7:20','זריחה על גשר החירות'],['9:00','שוק האוכל הגדול, לצלם מהגלריה למעלה'],['10:30','Centrál Grand Café עם מוזיקה חיה'],['12:30','בית הכנסת דוהאן, כניסה עד 13:00'],['15:15','שקיעה מכיפת הבזיליקה'],['18:00','שוק גוז׳דו עד 19:00'],['19:15','סיבוב פרידה בשווקי ורשמרטי והבזיליקה'],['21:00','איגלו ב־360 Bar, להזמין']]],
+['12','שבת','pink',[['ערב קודם','לארוז, ולעשות צ׳ק־אין אונליין'],['7:30','ארוחת בוקר אחרונה ב־Cirkusz, קרוב למלון'],['8:45','צילום פרידה ברחוב Király ובגוז׳דו'],['10:00','צ׳ק־אאוט'],['10:30','הליכה ל־Deák tér ואוטובוס 100E'],['11:30 בערך','שדה התעופה, כמעט 3 שעות לפני הטיסה'],['14:20 → 18:35','טיסה W6 2327. השעה בנחיתה לפי ישראל']]]];
+function cat(l){return '<svg class="cat '+(l||'')+'" viewBox="0 0 100 62" aria-hidden="true"><path d="M16 62V36L12 4L34 18Q50 12 66 18L88 4L84 36V62Z" fill="#111514"/><g class="eyes"><ellipse cx="36" cy="36" rx="8" ry="7" fill="#e9c94b"/><ellipse cx="64" cy="36" rx="8" ry="7" fill="#e9c94b"/><ellipse cx="36" cy="36" rx="2.4" ry="6" fill="#111514"/><ellipse cx="64" cy="36" rx="2.4" ry="6" fill="#111514"/></g><path d="M46 46h8l-4 5Z" fill="#d88391"/><path d="M8 48h18M8 54h18M74 48h18M74 54h18" stroke="#8b9690" stroke-width="1"/></svg>'}
+document.querySelectorAll('[data-cat]').forEach(function(x){x.outerHTML=cat(x.dataset.cat)});
+var T=[['Christmas Tree Farm','לערב הראשון בשווקים'],['Daylight','לזריחה במבצר הדייגים'],['Welcome to New York','לבוקר ב־New York Café'],['Bejeweled','לשקיעה בבזיליקה ולאיגלו מעל העיר'],['Long Live','לפרידה מבודפשט']];
+$('rail').innerHTML=D.map(function(d,i){d[2]=i%2?'green':'red';return '<article class="story" data-d style="--c:var(--'+d[2]+')">'+(i%2?cat(i===3?'l':''):'')+'<header><span class="big">'+d[0]+'</span><h3>'+d[1]+'</h3></header><ol>'+d[3].map(function(e){return '<li><b>'+e[0]+'</b>'+e[1]+'</li>'}).join('')+'</ol><div class="song">השיר של היום<strong lang="en"><bdi>'+T[i][0]+'</bdi></strong>טיילור סוויפט, '+T[i][1]+'</div></article>'}).join('');
+$('wx').innerHTML=[['ג׳',2,-7],['ד׳',1,-5],['ה׳',2,-7],['ו׳',5,-2],['ש׳',3,-1]].map(function(w){return '<div><small>יום '+w[0]+'</small><span class="big" dir="ltr">'+w[1]+'°</span><small>לילה <span dir="ltr">−'+Math.abs(w[2])+'°</span></small></div>'}).join('');
+function c(){$('ils').textContent='₪'+(Math.max(0,+$('huf').value||0)/102.324895).toFixed(1)}$('huf').oninput=c;c();
+})();
+</script>

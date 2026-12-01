@@ -50,18 +50,29 @@ footer{padding-block:3rem;font-size:.92rem;color:var(--soft)}
 @media(prefers-reduced-motion:reduce){.eyes{animation:none}}
 .lights{height:34px;background:radial-gradient(circle at 20px 20px,#c21f35 7px,transparent 8px) 0 0/120px 34px,radial-gradient(circle at 60px 20px,#e5ae35 7px,transparent 8px) 0 0/120px 34px,radial-gradient(circle at 100px 20px,#23875f 7px,transparent 8px) 0 0/120px 34px,linear-gradient(var(--wine),var(--wine)) 0 9px/100% 2px no-repeat}
 blockquote{font:400 clamp(2rem,6vw,3.2rem)/1.15 var(--display);margin:0;color:var(--rose)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);padding-block:.55rem;box-shadow:0 1px 0 var(--sky)}
+nav .in{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}nav .in::-webkit-scrollbar{display:none}nav a{flex:none}nav a[aria-current=true]{background:var(--rose)}
+section{scroll-margin-top:72px}
+.now{display:inline-block;margin-top:1.1rem;background:var(--wine);color:#fff;border-radius:18px;padding:.6rem 1.1rem;font-weight:500;max-width:100%}.now:empty{display:none}.now b{color:var(--butter);font-weight:500}
+.railnav{display:flex;gap:.5rem;justify-content:flex-end;margin-top:-.2rem}.railnav .chip{min-width:44px;font-size:1.2rem;padding:.2rem .9rem}
+.story.today{box-shadow:0 0 0 4px var(--butter)}.story .badge{display:inline-block;background:var(--butter);color:var(--wine);border-radius:99px;padding:0 .6rem;font-size:.85rem;font-weight:700;margin-inline-start:.4rem;vertical-align:middle}
+.story li.done{opacity:.5}.story li.cur{background:rgba(255,255,255,.15);border-radius:12px;padding:.35rem .6rem;margin-inline:-.6rem}
+.pack{list-style:none;padding:0;margin:1rem 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:0 1.6rem}
+.pack label{display:flex;gap:.7rem;align-items:center;min-height:48px;border-top:1px solid var(--pink);cursor:pointer}.pack input{width:22px;height:22px;flex:none;accent-color:var(--green)}
+.pack input:checked+span{text-decoration:line-through;color:var(--soft)}
+.prog{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-top:.8rem}.bar{flex:1 1 200px;height:10px;border-radius:99px;background:var(--sky);overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--green);transition:width .3s}
 @media(max-width:680px){.hero{grid-template-columns:1fr;padding-top:1.2rem}.hero .arch{order:-1;max-width:300px}.list li{grid-template-columns:1fr}.wx .big{font-size:1.7rem}.wx small{font-size:.78rem}}
 </style>
 
 <div class="lights" aria-hidden="true"></div>
 <div class="in hero">
- <div><h1>בודפשט</h1><p>חמישה ימים של קפה יפה, שקיעות ורודות ואורות חג. שלישי 8.12 עד שבת 12.12.2026, ויוצאים מ־Wonder, ברחוב Király 36.</p></div>
+ <div><h1>בודפשט</h1><p>חמישה ימים של קפה יפה, שקיעות ורודות ואורות חג. שלישי 8.12 עד שבת 12.12.2026, ויוצאים מ־Wonder, ברחוב Király 36.</p><p class="now" id="now" aria-live="polite"></p></div>
  <div class="arch" id="hero"></div>
 </div>
-<nav aria-label="תוכן הדף"><div class="in"><a href="#days">המסלול</a><a href="#flights">טיסות</a><a href="#cafes">בתי קפה</a><a href="#shots">נקודות צילום</a><a href="#second">קניות והודי</a><a href="#night">רופטופים</a><a href="#markets">שווקים</a><a href="#weather">מזג אוויר</a><a href="#more">עוד</a></div></nav>
+<nav aria-label="תוכן הדף"><div class="in"><a href="#days">המסלול</a><a href="#flights">טיסות</a><a href="#cafes">בתי קפה</a><a href="#shots">נקודות צילום</a><a href="#second">קניות והודי</a><a href="#night">רופטופים</a><a href="#markets">שווקים</a><a href="#weather">מזג אוויר</a><a href="#pack">ציוד</a><a href="#more">עוד</a></div></nav>
 
 <main class="in">
-<section id="days"><h2>חמישה ימים</h2><p>הצעה למסלול, מחליקים הצידה בין הימים. שלישי ושבת מותאמים לטיסות.</p><div class="rail" id="rail" tabindex="0" aria-label="מסלול יומי"></div>
+<section id="days"><h2>חמישה ימים</h2><p>הצעה למסלול, מחליקים הצידה בין הימים. שלישי ושבת מותאמים לטיסות. בזמן הטיול היום הנוכחי מסומן, והתחנה הבאה מודגשת.</p><div class="railnav"><button class="chip" id="rp" aria-label="היום הקודם">→</button><button class="chip" id="rn" aria-label="היום הבא">←</button></div><div class="rail" id="rail" tabindex="0" aria-label="מסלול יומי"></div>
 <blockquote lang="en" dir="ltr">“Never be ashamed of trying.”</blockquote><p class="soft">טיילור סוויפט, <a href="https://singjupost.com/taylor-swifts-speech-at-nyus-2022-commencement-full-transcript/">נאום הסיום ב־NYU, 2022</a>. מתאים גם לתור של 6:50 בבוקר.</p>
 <div class="know" style="margin-top:5.5rem"><span data-cat></span><h2>לסגור עכשיו</h2><ul><li>מפצח האגוזים באופרה, חמישי 19:00. ב־1.12 נותרו פחות מ־100 כרטיסים. <a style="color:var(--butter)" href="https://www.opera.hu/en/programme/2026-2027/the-nutcracker/hungarian-state-opera-2026-12-10-1900/">לכרטיסים</a></li><li>ארוחת ערב ב־Mazel Tov בשלישי, ב־Indigo ברביעי ב־20:30, וב־360 Bar בשישי.</li><li>סצ׳ני ורודש נסגרים ב־16:00 בשלישי. גלרט סגור לשיפוץ.</li></ul></div></section>
 
@@ -105,6 +116,9 @@ blockquote{font:400 clamp(2rem,6vw,3.2rem)/1.15 var(--display);margin:0;color:va
 
 <section id="weather"><h2>מזג אוויר</h2><p>קור של מעילים יפים. יבש ברוב הימים, וטפטוף אפשרי בשבת. תחזית מ־1.12, לבדוק שוב ב־<a href="https://www.met.hu/en/idojaras/">met.hu</a>.</p><div class="peek" style="margin-top:5rem"><span data-cat="l"></span><div class="wx" id="wx"></div></div>
 <p><b>מה ללבוש:</b> שכבה תרמית מתחת למעיל ארוך, כובע צמר, כפפות שעובדות עם מסך מגע ומגפיים עם סוליה טובה. צבעי קרם, בורדו ותכלת בולטים על הרקע של העיר. בגד ים למרחצאות, ומטען נייד כי סוללות נגמרות מהר בקור.</p></section>
+
+<section id="pack"><h2>רשימת ציוד</h2><p>מסמנים מה כבר במזוודה. נשמר בדפדפן שלך בלבד.</p>
+<div class="prog"><div class="bar" aria-hidden="true"><i id="pbar"></i></div><span id="pcount" aria-live="polite"></span><button class="chip" id="preset">איפוס</button></div><ul class="pack" id="pl"></ul></section>
 
 <section id="more"><h2>עוד בעיר</h2><ul class="list">
 <li><h3><a href="https://www.szechenyibath.hu/">מרחצאות סצ׳ני</a></h3><span>ג׳ 7–16, ד׳–ה׳ 7–20, ו׳ 7–22, ש׳ 8–20. 13,200 Ft, ו׳–ש׳ 14,800. בעונת שיא 15,800.</span></li>
@@ -183,6 +197,32 @@ document.querySelectorAll('[data-cat]').forEach(function(x){x.outerHTML=cat(x.da
 var T=[['Christmas Tree Farm','לערב הראשון בשווקים'],['Daylight','לזריחה במבצר הדייגים'],['Welcome to New York','לבוקר ב־New York Café'],['Bejeweled','לשקיעה בבזיליקה ולאיגלו מעל העיר'],['Long Live','לפרידה מבודפשט']];
 $('rail').innerHTML=D.map(function(d,i){d[2]=i%2?'green':'red';return '<article class="story" data-d style="--c:var(--'+d[2]+')">'+(i%2?cat(i===3?'l':''):'')+'<header><span class="big">'+d[0]+'</span><h3>'+d[1]+'</h3></header><ol>'+d[3].map(function(e){return '<li><b>'+e[0]+'</b>'+e[1]+'</li>'}).join('')+'</ol><div class="song">השיר של היום<strong lang="en"><bdi>'+T[i][0]+'</bdi></strong>טיילור סוויפט, '+T[i][1]+'</div></article>'}).join('');
 $('wx').innerHTML=[['ג׳',2,-7],['ד׳',1,-5],['ה׳',2,-7],['ו׳',5,-2],['ש׳',3,-1]].map(function(w){return '<div><small>יום '+w[0]+'</small><span class="big" dir="ltr">'+w[1]+'°</span><small>לילה <span dir="ltr">−'+Math.abs(w[2])+'°</span></small></div>'}).join('');
+var K=[['מסמכים',['דרכון בתוקף, וצילום שלו בטלפון','צ׳ק־אין אונליין וכרטיסי עלייה','ביטוח נסיעות','כרטיסים: מפצח האגוזים, איגלו, Indigo']],['כסף וטלפון',['כרטיס אשראי בלי עמלת המרה','קצת פורינטים במזומן לשווקים','אפליקציית BudapestGO לכרטיסי תחבורה','מטען נייד וכבל','מתאם לשקע אירופי (Type F)']],['ללבוש',['שכבה תרמית','מעיל ארוך','כובע צמר וצעיף','כפפות למסך מגע','מגפיים עם סוליה טובה']],['למרחצאות',['בגד ים','כפכפים','מגבת או גלימה (אפשר גם לשכור)']]];
+var pk=[];try{pk=JSON.parse(localStorage.getItem('pack')||'[]')}catch(e){}
+var all=[];K.forEach(function(g){g[1].forEach(function(t){all.push(t)})});
+$('pl').innerHTML=all.map(function(t,i){return '<li><label><input type="checkbox" data-t="'+t+'"'+(pk.indexOf(t)>-1?' checked':'')+'><span>'+t+'</span></label></li>'}).join('');
+function pc(){var n=all.filter(function(t){return pk.indexOf(t)>-1}).length;$('pcount').textContent=n===all.length?'הכול ארוז. נסיעה טובה!':n+' מתוך '+all.length+' ארוזים';$('pbar').style.width=(100*n/all.length)+'%'}
+function ps(){try{localStorage.setItem('pack',JSON.stringify(pk))}catch(e){}pc()}
+$('pl').addEventListener('change',function(e){var t=e.target.dataset.t,i=pk.indexOf(t);if(e.target.checked&&i<0)pk.push(t);if(!e.target.checked&&i>-1)pk.splice(i,1);ps()});
+$('preset').onclick=function(){if(!confirm('לנקות את כל הסימונים?'))return;pk=[];document.querySelectorAll('#pl input').forEach(function(x){x.checked=false});ps()};pc();
+var rail=$('rail');function rs(dir){var a=rail.querySelector('.story');rail.scrollBy({left:dir*((a?a.offsetWidth:320)+16),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+$('rn').onclick=function(){rs(-1)};$('rp').onclick=function(){rs(1)};
+function now(){var q=/[?&]now=([\d-]+)T(\d\d):(\d\d)/.exec(location.search);if(q){var d=q[1].split('-');return{y:+d[0],m:+d[1],d:+d[2],min:q[2]*60+ +q[3]}}
+ var o={};new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Budapest',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).forEach(function(x){o[x.type]=x.value});return{y:+o.year,m:+o.month,d:+o.day,min:o.hour*60+ +o.minute}}
+function tm(s){var x=/(\d{1,2}):(\d\d)/.exec(s);return x?x[1]*60+ +x[2]:0}
+var scrolled=false;
+function tick(){var n=now(),diff=Math.round((Date.UTC(n.y,n.m-1,n.d)-Date.UTC(2026,11,8))/864e5),el=$('now'),cards=rail.querySelectorAll('.story');
+ cards.forEach(function(c){c.classList.remove('today');var b=c.querySelector('.badge');if(b)b.remove();c.querySelectorAll('li').forEach(function(l){l.className='';l.removeAttribute('aria-current')})});
+ if(diff<0){el.innerHTML=diff===-1?'מחר ממריאות! <b>10:10</b> מנתב״ג':'עוד <b>'+(-diff)+'</b> ימים לבודפשט';return}
+ if(diff>4){el.textContent='';return}
+ var card=cards[diff],day=D[diff][3],cur=-1;day.forEach(function(e,i){if(tm(e[0])<=n.min)cur=i});
+ card.classList.add('today');card.querySelector('h3').insertAdjacentHTML('beforeend','<span class="badge">היום</span>');
+ var li=card.querySelectorAll('li');li.forEach(function(l,i){if(i<cur)l.className='done';if(i===cur){l.className='cur';l.setAttribute('aria-current','step')}});
+ var nx=day[cur+1];
+ el.innerHTML=nx?(cur<0?'היום, ':'עכשיו: '+day[cur][1]+'. ')+'הבא ב־<b>'+nx[0]+'</b>: '+nx[1]:(diff<4?'זהו להיום. מחר ב־<b>'+D[diff+1][3][0][0]+'</b>: '+D[diff+1][3][0][1]:'נחיתה בתל אביב. מקווים שהיה מושלם');
+ if(!scrolled){scrolled=true;rail.scrollBy({left:card.getBoundingClientRect().right-rail.getBoundingClientRect().right})}}
+tick();setInterval(tick,60000);
+var nl=document.querySelectorAll('nav a');if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;nl.forEach(function(a){var on=a.getAttribute('href')==='#'+e.target.id;a.setAttribute('aria-current',on);if(on){var w=a.parentNode,ar=a.getBoundingClientRect(),wr=w.getBoundingClientRect();if(ar.left<wr.left||ar.right>wr.right)w.scrollLeft+=ar.left<wr.left?ar.left-wr.left-16:ar.right-wr.right+16}})})},{rootMargin:'-35% 0px -60% 0px'});document.querySelectorAll('main section').forEach(function(s){io.observe(s)})}
 function c(){$('ils').textContent='₪'+(Math.max(0,+$('huf').value||0)/102.324895).toFixed(1)}$('huf').oninput=c;c();
 })();
 </script>

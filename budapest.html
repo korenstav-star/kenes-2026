@@ -75,6 +75,8 @@ section{scroll-margin-top:72px}
 .tlist{list-style:none;padding:0;margin:1.4rem 0 0;max-width:640px}.tlist li{border-top:1px solid var(--pink);padding-block:.9rem;display:grid;gap:.2rem}
 .tlist .who{display:flex;gap:.6rem;align-items:baseline;flex-wrap:wrap}.tlist .who time{color:var(--soft);font-size:.88rem}.tlist p{white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
 .tdel{border:0;background:none;color:var(--rose);font:inherit;font-size:.88rem;text-decoration:underline;cursor:pointer;padding:.2rem 0;min-height:32px;justify-self:start}
+.hgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1rem;margin-top:1rem}.hgrid>div{display:grid;gap:.3rem;min-width:0}.hgrid textarea{min-height:8rem}
+#hd .chip[aria-selected=true]{background:var(--wine);color:#fff}
 @media(max-width:680px){.hero{grid-template-columns:1fr;padding-top:1.2rem}.hero .arch{order:-1;max-width:300px}.list li{grid-template-columns:1fr}.wx .big{font-size:1.7rem}.wx small{font-size:.78rem}}
 </style>
 
@@ -83,12 +85,19 @@ section{scroll-margin-top:72px}
  <div><h1>בודפשט</h1><p>חמישה ימים של קפה יפה, שקיעות ורודות ואורות חג. שלישי 8.12 עד שבת 12.12.2026, ויוצאים מ־Wonder, ברחוב Király 36.</p><p class="now" id="now" aria-live="polite"></p></div>
  <div class="arch" id="hero"></div>
 </div>
-<nav aria-label="תוכן הדף"><div class="in"><a href="#days">המסלול</a><a href="#flights">טיסות</a><a href="#cafes">בתי קפה</a><a href="#shots">נקודות צילום</a><a href="#second">קניות והודי</a><a href="#night">רופטופים</a><a href="#markets">שווקים</a><a href="#weather">מזג אוויר</a><a href="#pack">ציוד</a><a href="#more">עוד</a><a href="#talk">תגובות</a></div></nav>
+<nav aria-label="תוכן הדף"><div class="in"><a href="#days">המסלול</a><a href="#home">בבית</a><a href="#flights">טיסות</a><a href="#cafes">בתי קפה</a><a href="#shots">נקודות צילום</a><a href="#second">קניות והודי</a><a href="#night">רופטופים</a><a href="#markets">שווקים</a><a href="#weather">מזג אוויר</a><a href="#pack">ציוד</a><a href="#more">עוד</a><a href="#talk">תגובות</a></div></nav>
 
 <main class="in">
 <section id="days"><h2>חמישה ימים</h2><p>הצעה למסלול, מחליקים הצידה בין הימים. שלישי ושבת מותאמים לטיסות. בזמן הטיול היום הנוכחי מסומן, והתחנה הבאה מודגשת.</p><div class="railnav"><button class="chip" id="rp" aria-label="היום הקודם">→</button><button class="chip" id="rn" aria-label="היום הבא">←</button></div><div class="rail" id="rail" tabindex="0" aria-label="מסלול יומי"></div>
 <blockquote lang="en" dir="ltr">“Never be ashamed of trying.”</blockquote><p class="soft">טיילור סוויפט, <a href="https://singjupost.com/taylor-swifts-speech-at-nyus-2022-commencement-full-transcript/">נאום הסיום ב־NYU, 2022</a>. מתאים גם לתור של 6:50 בבוקר.</p>
 <div class="know" style="margin-top:5.5rem"><span data-cat></span><h2>לסגור עכשיו</h2><ul><li>מפצח האגוזים באופרה, חמישי 19:00. ב־1.12 נותרו פחות מ־100 כרטיסים. <a style="color:var(--butter)" href="https://www.opera.hu/en/programme/2026-2027/the-nutcracker/hungarian-state-opera-2026-12-10-1900/">לכרטיסים</a></li><li>ארוחת ערב ב־Mazel Tov בשלישי, ב־Indigo ברביעי ב־20:30, וב־360 Bar בשישי.</li><li>סצ׳ני ורודש נסגרים ב־16:00 בשלישי. גלרט סגור לשיפוץ.</li></ul></div></section>
+
+<section id="home" class="talk"><h2>בבית</h2><p>מי עם הילדים, מה אוכלים והלו״ז של יניב, לכל יום. נשמר אוטומטית, וכל מי שנכנס לדף רואה ויכול לעדכן.</p>
+<div class="chips" role="tablist" id="hd" aria-label="ימים"></div>
+<div id="hp" role="tabpanel" class="hgrid"><div><label for="h-kids" class="soft">מי עם הילדים</label><textarea id="h-kids" data-f="kids" maxlength="2000" placeholder="למשל: סבתא אוספת מהגן ב־16:00, ישנים אצלה"></textarea></div>
+<div><label for="h-food" class="soft">מה אוכלים</label><textarea id="h-food" data-f="food" maxlength="2000" placeholder="למשל: צהריים פתיתים ושניצל מהמקפיא, ערב חביתה"></textarea></div>
+<div><label for="h-yaniv" class="soft">הלו״ז של יניב</label><textarea id="h-yaniv" data-f="yaniv" maxlength="2000" placeholder="למשל: עבודה עד 18:00, חוג כדורגל ב־17:00"></textarea></div></div>
+<p class="soft" id="hs" aria-live="polite"></p></section>
 
 <section id="flights"><h2>טיסות והגעה ל־Wonder</h2><ul class="list">
 <li><h3>הלוך, שלישי 8.12</h3><span><bdi>W6 2326</bdi>. המראה מתל אביב 10:10 (שעון ישראל), נחיתה בבודפשט 12:45 (שעון בודפשט).</span></li>
@@ -278,6 +287,19 @@ var nl=document.querySelectorAll('nav a');if('IntersectionObserver' in window){v
   if(U){U.id().then(function(i){me=i;render()});U.canEdit().then(function(a){admin=!!a;render()});U.can('data.write').then(function(w){if(w===false)lock('אפשר לקרוא תגובות. כדי להגיב צריך גישת Contributor לדף.')})}
   var tmr=setTimeout(function(){if(!docs.length)empty('התגובות עוד לא נטענו. אולי אין חיבור לרשת.')},10000);
   db.collection('comments').onSnapshot(function(s){docs=s.docs;if(!s.metadata.fromCache)clearTimeout(tmr);render()},function(){clearTimeout(tmr);empty('לא הצלחתי לטעון את התגובות כרגע.')})})})();
+(function(){var H={},day=null,db=null,web=!(window.claude&&claude.use),st=$('hs'),tm={},fs=document.querySelectorAll('#hp textarea');
+ var n=now(),di=Math.round((Date.UTC(n.y,n.m-1,n.d)-Date.UTC(2026,11,8))/864e5);day=D[di>=0&&di<=4?di:0][0];
+ function tabs(){$('hd').innerHTML=D.map(function(d){return '<button class="chip" role="tab" data-d="'+d[0]+'" aria-selected="'+(d[0]===day)+'">'+d[1]+' '+d[0]+'.12</button>'}).join('')}
+ function fill(force){fs.forEach(function(t){if(force||document.activeElement!==t)t.value=H[day+'-'+t.dataset.f]||''})}
+ $('hd').addEventListener('click',function(e){var b=e.target.closest('[data-d]');if(!b)return;flush();day=b.dataset.d;tabs();fill(true);var k=$('hd').querySelector('[data-d="'+day+'"]');if(k)k.focus()});
+ function put(k,v){st.textContent='שומר…';var p=web?fetch('/api/home',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({key:k,value:v})}).then(function(r){if(!r.ok)throw 0}):db?db.doc('home/'+k).set({value:v}):Promise.reject();
+  p.then(function(){st.textContent='נשמר'},function(){st.textContent='השמירה לא הצליחה. כדאי לנסות שוב.'})}
+ function flush(){Object.keys(tm).forEach(function(k){clearTimeout(tm[k].t);put(k,tm[k].v);delete tm[k]})}
+ fs.forEach(function(t){t.addEventListener('input',function(){var k=day+'-'+t.dataset.f;H[k]=t.value;if(tm[k])clearTimeout(tm[k].t);tm[k]={v:t.value,t:setTimeout(function(){delete tm[k];put(k,H[k])},900)}});t.addEventListener('blur',flush)});
+ tabs();
+ if(web){var load=function(){fetch('/api/home',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(o){H=o;fill()},function(){st.textContent='לא הצלחתי לטעון. מה שתכתבי יישמר כשיהיה חיבור.'})};load();document.addEventListener('visibilitychange',function(){if(!document.hidden)load()});return}
+ claude.use('db').then(function(d){db=d;if(!d){st.textContent='כדי לראות ולעדכן צריך להתחבר לחשבון Claude.';fs.forEach(function(t){t.disabled=true});return}
+  d.collection('home').onSnapshot(function(s){s.docs.forEach(function(x){var v=x.data();H[x.id]=v&&typeof v.value==='string'?v.value:''});fill()},function(){st.textContent='לא הצלחתי לטעון כרגע.'})})})();
 function c(){$('ils').textContent='₪'+(Math.max(0,+$('huf').value||0)/102.324895).toFixed(1)}$('huf').oninput=c;c();
 })();
 </script>

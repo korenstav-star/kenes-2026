@@ -6,4 +6,4 @@
   https://claude.ai/artifact/6vXvyNyn6YnZaNqETjXr25 (לפרסם את `budapest.html` עם `url` הזה, בלי לשנות את ה־capabilities אלא אם צריך).
 - לחסוך בטוקנים: תשובות קצרות, בלי בדיקות מיותרות.
 - העיצוב: ניוד ופודרה עם נצנצים. התגובות בדף נשמרות במאגר המשותף של הקישור (`comments/<user id>` עם מערך `items`).
-- האתר מתפרסם גם ב־Netlify (https://budapest-trip-2026-koren.netlify.app), שבונה אוטומטית מכל push ל־`main`. בקישור של Claude התגובות נשמרות במאגר של Claude; ב־Netlify הן נשמרות ב־Netlify Blobs דרך `netlify/functions/comments.mjs`, ואין שם מחיקה מהדף.
+- האתר מתפרסם גם ב־Netlify (https://budapest-trip-2026-koren.netlify.app), שבונה אוטומטית מכל push ל־`main`. בקישור של Claude התגובות נשמרות במאגר של Claude; ב־Netlify הן נשמרות ב־Netlify Blobs דרך `netlify/functions/comments.mjs`, ואין שם מחיקה מהדף. החלק "בבית" (מי עם הילדים, אוכל, לו״ז של יניב) נשמר ב־`home` בשני המקומות (`netlify/functions/home.mjs`).
